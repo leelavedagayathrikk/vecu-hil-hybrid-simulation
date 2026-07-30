@@ -1,0 +1,26 @@
+Purpose of this Architecture
+
+In traditional testing, creating faults often requires: Disconnecting wires
+                                                        Adding resistors
+                                                        Using fault insertion boxes
+                                                        Modifying hardware setups
+
+This architecture allows faults to be injected virtually as well, without changing physical hardware, while still observing how a real ECU reacts
+
+Architecture Breakdown
+
+                                                          Test Automation
+                                                                  │
+                                                                  ▼
+                                                          Fault Injection Engine
+                                                                 / \
+                                                                /   \
+                                                               ▼     ▼
+                                                            vECU   CAN/Ethernet Network
+                                                               │
+                                                               ▼
+                                                          Signal Bridge
+                                                               │
+                                                               ▼
+                                                          Real ECU
+
