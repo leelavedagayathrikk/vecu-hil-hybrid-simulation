@@ -70,3 +70,97 @@ By Controlling : Execution Rate
                  Timestamp alignemnt
                  Synchronization event
 Example : Cycle 1
+vECU executes --> Time Sync waits , until Real ECU also completes.Both move forward together
+
+Result : Deterministic behaviour
+
+4. CANoe Runtime
+
+CANoe acts as the orchestration layer.
+
+      Responsibilities
+      Executes test cases
+      Hosts vECU DLLs
+      Runs CAPL scripts
+      Handles signal routing
+      Performs logging
+      Generates reports
+      Communicates with physical interfaces
+
+Think of CANoe as the central coordinator
+
+5. VN8914 / VN76xx
+
+These are Vector hardware interfaces.
+
+Examples: VN8914 ,VN7640 ,VN7610 ,VN1630
+
+Purpose:
+                    Software World
+                          ↕
+                    Physical Network
+convert PC data to:
+
+CAN
+CAN FD
+Ethernet
+LIN
+
+and vice versa.
+
+6. Real ECU 
+
+This is the physical ECU under test.
+
+Examples: Seat ECU ,Trunk ECU,Fuel Flap ECU,Door ECU
+
+The real ECU receives values coming from the vECU environment and sends responses back.
+
+Example : vECU: Seat_Move_Request = TRUE --> Real ECU moves motor --> Seat_Position = 125 mm --> Returns to CANoe --> Mapped back to vECU variable.
+
+Complete End-to-End Flow
+Forward Path
+
+            vECU generates output
+                    ↓
+            Signal Mapping Layer
+                    ↓
+            Time Synchronization
+                    ↓
+            CANoe Runtime
+                    ↓
+            VN8914 Interface
+                    ↓
+            Real  ECU
+
+Return Path
+              Real  ECU
+                      ↓
+              CAN Message
+                      ↓
+              VN8914
+                      ↓
+              CANoe
+                      ↓
+              Signal Mapping Layer
+                      ↓
+              vECU Input Variable
+
+Why this architecture is powerful ?
+
+This is exactly why hybrid validation reduces supplier dependency, which aligns with your innovation work.
+
+Instead of waiting for all ECUs:
+                                Seat ECU  = Real
+                                Door ECU  = Virtual
+                                Body ECU  = Virtual
+                                Gateway   = Virtual
+You can mix:Real ECU + Virtual ECUs
+
+Benefits:
+
+ ✅ Earlier testing in SDV development
+ ✅ Reduced HIL hardware dependency
+ ✅ More scalable cloud execution
+ ✅ Faster regression cycles
+ ✅ Repeatable deterministic execution through the Time Sync Manager
