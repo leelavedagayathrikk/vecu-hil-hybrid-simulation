@@ -14,14 +14,52 @@ This diagram in below represents a Hybrid Simulation Signal Mapping & Time Synch
                                                                  Real ECU
 
 1. vECU DLL : This is the virtual ECU model running in software.
-
-Examples:
-
-AUTOSAR Classic vECU ; Generated model from Simulink ; Supplier delivered DLL
+Examples: AUTOSAR Classic vECU ; Generated model from Simulink ; Supplier delivered DLL
 
 The vECU produces outputs such as:
 For Example : 
-1.SeatLockRequest = TRUE
-2.SeatPosition = 120 mm
-3.SeatStatus = MOVING
+    1.SeatLockRequest = TRUE
+    2.SeatPosition = 120 mm
+    3.SeatStatus = MOVING
 and expects inputs from the real world.
+
+2. Signal Mapping Layer : This is one of the most important blocks.
+
+Purpose : The virtual ECU and real ECU often use different representations of signals.
+
+Example: vECU expects : Seat_Position ; But CAN Network contains : CAN::SeatPos
+        The mapping layer converts: Seat_Position <---> CAN::SeatPos
+
+Typical Operations : Name Mapping, Scaling, Mapping Layer, data Type Conversion, Endianness Handling
+
+Name Mapping 
+        
+        vECU      CAN
+        -------------------
+        Pos       SeatPos
+        Speed     VehSpd
+        Status    SeatState
+         
+Scaling              :Real ECU : 4500
+                      Meaning  : 45.00 km/h
+
+Maping Layer : 4500/100 = 45.0
+Data Type Conversion : uint8  -> Boolean
+                        float  -> int32
+Endianness Handling : Little Endian
+                      Big Endian
+
+Without signal mapping: vECU speaks software variables
+                        Real ECU speaks CAN messages
+
+3. Time Sync Manager : This is key component in Hybrid Simulation
+
+Main challenge  : Virtual ECU runs on a PC/VM.
+                  Real ECU runs on actual hardware.
+                  Both must progress in time consistently.
+
+Problem without synchronization : Suppose , vECU executes every 10ms
+                                            Real ECU executes every 20ms
+                                  After Sometime, vECU = 1000 cycles
+                                                  Real ECU = 500 cycles
+Result : Simulation becomes invalid.
