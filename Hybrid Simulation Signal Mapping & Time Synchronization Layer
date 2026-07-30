@@ -1,0 +1,27 @@
+Purpose :
+Show how virtual ECU exchanges signals with a real ECU while maintaining deterministic timing
+
+This diagram in below represents a Hybrid Simulation Signal Mapping & Time Synchronization Layer, which is a common architecture in vECU + Real ECU validation environments,
+                                                               
+                                                                vCEIC_M (DLL)
+                                                                      |
+                                                                 Signal Mapping Layer
+                                                                      |
+                                                                 CANoe Runtime
+                                                                      |
+                                                                 VN89xx / VN76xx
+                                                                      |
+                                                                 Real ECU
+
+1. vECU DLL : This is the virtual ECU model running in software.
+
+Examples:
+
+AUTOSAR Classic vECU ; Generated model from Simulink ; Supplier delivered DLL
+
+The vECU produces outputs such as:
+For Example : 
+1.SeatLockRequest = TRUE
+2.SeatPosition = 120 mm
+3.SeatStatus = MOVING
+and expects inputs from the real world.
