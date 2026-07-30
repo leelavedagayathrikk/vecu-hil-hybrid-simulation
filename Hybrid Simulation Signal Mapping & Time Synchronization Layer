@@ -63,3 +63,10 @@ Problem without synchronization : Suppose , vECU executes every 10ms
                                   After Sometime, vECU = 1000 cycles
                                                   Real ECU = 500 cycles
 Result : Simulation becomes invalid.
+
+Time Sync Manager responsibility : Keeps Virtual Time = Real ECU Time 
+By Controlling : Execution Rate
+                 Sample Rate
+                 Timestamp alignemnt
+                 Synchronization event
+Example : Cycle 1
