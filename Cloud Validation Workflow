@@ -1,0 +1,184 @@
+This architecture represents a Cloud-Based Continuous Validation Pipeline for automated ECU software testing
+
+                                      Developer Commit
+                                              ↓
+                                      Jenkins Pipeline
+                                              ↓
+                                      Azure VM
+                                              ↓
+                                      Docker Container
+                                              ↓
+                                      vECU Environment
+                                              ↓
+                                      CANoe + TPT
+                                              ↓
+                                      Test Execution
+                                              ↓
+                                      Reports
+                                              ↓
+                                      Dashboard / Publish
+
+"Whenever developers submit software changes, validation starts automatically and results are published without manual intervention."
+
+1. Developer Commit
+
+This is the trigger point.
+Developer checks in code to:
+
+                            Git
+                            Azure DevOps
+                            SVN
+                            Bitbucket
+Once the code is committed:Continuous Integration trigger starts
+
+2. Jenkins Pipeline
+
+Jenkins acts as the automation orchestrator.
+
+Responsibilities:
+
+✅ Detect code changes
+
+✅ Trigger validation automatically
+
+✅ Allocate test infrastructure
+
+✅ Start CANoe execution
+
+3. Azure VM
+
+The testing environment runs on Cloud Virtual Machines.
+
+Purpose:
+
+Host CANoe
+Host TPT
+Host Jenkins Agents
+Execute validation remotely
+
+Benefits:
+
+✅ No dedicated local PC needed
+
+✅ Scalable
+
+✅ Accessible remotely
+
+✅ Better resource utilization
+
+4. Docker Container
+
+This is the execution wrapper.
+Docker containers provide a standardized execution environment, ensuring every test run starts with the same software, tools, and configurations.
+
+Sequential Container Flow
+Container 1 starts
+     ↓
+Executes Tests
+     ↓
+Container Stops
+     ↓
+Container 2 Starts
+
+Benefits:
+
+✅ Consistent environment
+
+✅ Isolation
+
+✅ Reproducibility
+
+✅ Easy deployment
+
+5. vECU Environment
+
+This is where ECU software runs virtually.
+Benefits:
+
+✅ Early testing
+
+✅ Reduced hardware dependency
+
+✅ Faster feedback
+
+6. CANoe + TPT
+
+This is the validation framework.
+
+CANoe Responsibilities
+Network simulation
+Diagnostics
+CAPL execution
+Logging
+TPT Responsibilities
+Test specification
+Test automation
+Requirement linkage
+Report generation
+
+7. Test Execution
+
+Actual tests start here.
+Functional Tests,Diagnostic Tests,Regression Tests,
+
+8. Reports
+
+After execution:
+
+Results generated automatically.
+Contents:
+
+Pass/Fail
+Coverage
+Execution Time
+Failed Steps
+Screenshots
+Logs
+
+9. Dashboard / Publish
+
+Final stage.
+
+Results are published to:
+
+KPI Dashboard
+SharePoint
+Azure DevOps
+Web Portal
+Team Dashboard
+
+This is similar to the KPI dashboard work you implemented.
+
+Possible KPIs:
+
+✅ Pass Rate
+
+✅ Fail Rate
+
+✅ Requirement Coverage
+
+✅ Execution Duration
+
+✅ CPU Usage
+
+✅ Memory Usage
+
+✅ Trend Analysis
+
+Operational Excellence
+Eliminates manual test execution
+Standardized environment using Docker
+Automated reporting
+Faster Feedback
+Developer receives validation results quickly
+Early defect detection
+Reduced Hardware Dependency
+vECU-based validation
+Cloud-hosted execution
+Scalability
+Azure VM infrastructure
+Easy expansion for future projects
+Continuous Validation
+Every code change can be validated automatically
+
+✅ Collect reports
